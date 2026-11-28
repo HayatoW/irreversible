@@ -3,12 +3,15 @@ import BlogPostList from "../src/ui/BlogPostList.tsx";
 
 export const layout = "!portfolio";
 
+const title = "Irreversible";
+
 export default function HomePage() {
   return (
     <>
       <h1 className="home-title">
         <span className="home-title-mark">
-          <span className="home-title-ink">Irreversible</span>
+          <span className="home-title-ink">{title}</span>
+          <span aria-hidden="true" className="home-title-slices" data-text={title} />
         </span>
       </h1>
       <p className="mt-5 max-w-prose text-lg text-muted-foreground">

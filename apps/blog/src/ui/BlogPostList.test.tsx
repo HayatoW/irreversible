@@ -36,6 +36,9 @@ test("the home page wordmark is a single searchable heading", () => {
   const heading = screen.getByRole("heading", { level: 1, name: "Irreversible" });
   expect(screen.getAllByRole("heading", { level: 1 })).toEqual([heading]);
   expect(heading.textContent).toBe("Irreversible");
+  expect(heading.querySelector('[aria-hidden="true"]')?.getAttribute("data-text")).toBe(
+    heading.textContent,
+  );
 });
 
 test("renders post links on the server with one tab stop", () => {

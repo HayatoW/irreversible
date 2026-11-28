@@ -102,6 +102,10 @@ body .void-md {
     display: block;
   }
 
+  .home-title-slices {
+    display: none;
+  }
+
   @media (prefers-color-scheme: dark) {
     .home-title {
       --home-title-metal:
@@ -155,6 +159,159 @@ body .void-md {
 
     .home-title-ink {
       filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .home-title-mark {
+      animation: wordmark-ignite 820ms ease-out both;
+    }
+
+    .home-title-mark::before {
+      animation: wordmark-bloom 820ms ease-out both;
+    }
+
+    .home-title-ink {
+      animation: wordmark-breakup 10s linear infinite;
+    }
+
+    .home-title-slices {
+      position: absolute;
+      inset: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .home-title-slices::before,
+    .home-title-slices::after {
+      position: absolute;
+      inset: 0;
+      content: attr(data-text);
+      color: inherit;
+      opacity: 0;
+      animation: wordmark-slice 10s steps(1) infinite;
+    }
+
+    .home-title-slices::before {
+      --slice-shift: 0.22em;
+      clip-path: polygon(
+        0 24%,
+        100% 24%,
+        100% 36%,
+        0 36%,
+        0 49%,
+        100% 49%,
+        100% 54%,
+        0 54%,
+        0 67%,
+        100% 67%,
+        100% 71%,
+        0 71%
+      );
+    }
+
+    .home-title-slices::after {
+      --slice-shift: -0.25em;
+      clip-path: polygon(
+        0 39%,
+        100% 39%,
+        100% 46%,
+        0 46%,
+        0 56%,
+        100% 56%,
+        100% 64%,
+        0 64%,
+        0 73%,
+        100% 73%,
+        100% 78%,
+        0 78%
+      );
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .home-title-slices {
+        color: #ffa653;
+      }
+
+      @supports (background-clip: text) and (background: linear-gradient(in oklab, #fff, #000)) {
+        .home-title-slices::before,
+        .home-title-slices::after {
+          color: transparent;
+          background-image: var(--home-title-metal);
+          background-clip: text;
+        }
+      }
+    }
+
+    @keyframes wordmark-ignite {
+      0% {
+        opacity: 0;
+      }
+      17% {
+        opacity: 0.68;
+      }
+      29% {
+        opacity: 0.39;
+      }
+      54% {
+        opacity: 0.88;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes wordmark-bloom {
+      0%,
+      17% {
+        opacity: 0;
+      }
+      48% {
+        opacity: 0.58;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes wordmark-breakup {
+      0%,
+      94.8%,
+      99%,
+      100% {
+        opacity: 1;
+      }
+      96% {
+        opacity: 0.18;
+      }
+      97.8% {
+        opacity: 0.32;
+      }
+    }
+
+    @keyframes wordmark-slice {
+      0%,
+      95%,
+      99%,
+      100% {
+        opacity: 0;
+        transform: none;
+      }
+
+      95.4% {
+        opacity: 0.92;
+        transform: translateX(var(--slice-shift));
+      }
+
+      96.6% {
+        opacity: 0.74;
+        transform: translateX(calc(var(--slice-shift) * -0.65));
+      }
+
+      97.8% {
+        opacity: 0.42;
+        transform: translateX(calc(var(--slice-shift) * 0.4));
+      }
     }
   }
 }
