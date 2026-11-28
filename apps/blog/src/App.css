@@ -10,6 +10,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Tomorrow";
+  src: url("/fonts/tomorrow/tomorrow-900-italic-latin.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 body {
   font-family:
     "Gen Interface JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans",
@@ -63,5 +71,90 @@ body .void-md {
 
   * {
     @apply border-border;
+  }
+}
+
+@layer components {
+  .home-title {
+    color: #7b3b23;
+    font-family: "Tomorrow", system-ui, sans-serif;
+    font-size: clamp(1.25rem, 0.5rem + 5.25vw, 3.5rem);
+    font-size-adjust: cap-height from-font;
+    font-style: italic;
+    font-synthesis: none;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+  }
+
+  .home-title-mark {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    max-inline-size: 88%;
+    transform: skewX(-6deg) scaleX(1.12);
+    transform-origin: left center;
+  }
+
+  .home-title-ink {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .home-title {
+      --home-title-metal:
+        repeating-linear-gradient(0deg, rgb(65 22 10 / 39%) 0 0.017em, transparent 0.02em 0.066em),
+        linear-gradient(
+          to bottom in oklab,
+          #b46536 15%,
+          #f6b56f 25%,
+          #ffe3a3 41%,
+          #f3ab5b 60%,
+          #c57237 76%,
+          #944724 89%
+        );
+      color: #e6a660;
+    }
+
+    .home-title-mark::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -62% -7%;
+      background: radial-gradient(
+        ellipse,
+        rgb(230 89 31 / 31%) 0%,
+        rgb(178 65 25 / 21%) 32%,
+        rgb(132 43 15 / 9%) 53%,
+        transparent 72%
+      );
+      pointer-events: none;
+    }
+
+    .home-title-ink {
+      filter: drop-shadow(0 0 0.13em rgb(254 125 45 / 48%));
+    }
+
+    @supports (background-clip: text) and (background: linear-gradient(in oklab, #fff, #000)) {
+      @media (forced-colors: none) {
+        .home-title-ink {
+          color: transparent;
+          background-image: var(--home-title-metal);
+          background-clip: text;
+        }
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .home-title {
+      color: CanvasText;
+    }
+
+    .home-title-ink {
+      filter: none;
+    }
   }
 }
