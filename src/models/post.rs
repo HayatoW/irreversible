@@ -5,6 +5,7 @@ use laravel::{
 };
 
 #[model]
+#[serde(rename_all = "camelCase")]
 pub struct Post {
     pub id: Uuid,
     pub title: String,
