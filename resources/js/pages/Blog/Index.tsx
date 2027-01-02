@@ -15,7 +15,7 @@ export default function Index({ posts }: { posts: Post[] }) {
             <ul>
                 {posts.map((post) => (
                     <li key={post.slug}>
-                        <p>{Temporal.Instant.from(post.publishedAt).toLocaleString('ja-JP')}</p>
+                        <p>{post.publishedAt}</p>
 
                         <h2>
                             <Link href={`/blog/${post.slug}`}>{post.title}</Link>

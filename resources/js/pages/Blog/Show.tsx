@@ -11,7 +11,7 @@ type Post = {
 export default function Show({ post }: { post: Post }) {
     return (
         <main>
-            <p>{Temporal.Instant.from(post.publishedAt).toLocaleString('ja-JP')}</p>
+            <p>{post.publishedAt}</p>
 
             <h1>{post.title}</h1>
 
