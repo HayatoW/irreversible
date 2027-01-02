@@ -33,7 +33,6 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 - Keep handlers lean and resource-oriented, using standard CRUD actions (`index`, `show`, `create`, `store`, `edit`, `update`, `destroy`). When an operation doesn't fit those verbs, create a focused sub-resource handler module rather than adding custom verb functions to an existing resource.
 - Write expressive, direct, idiomatic Rust. Favor clear domain names, short cohesive functions, and shallow structure over layers of indirection (no speculative repositories or abstract wrappers). Use comments sparingly—only for a non-obvious *why*, never to narrate what the code does.
 - Keep tests straightforward and focused on app behavior. Write HTTP feature tests (`app.get`, `app.post`, etc.) with subsystem fakes (`queue::fake`, `mail::fake`, etc.), and test jobs, listeners, and scheduled logic directly in their own test files. Verify changes with real tests rather than throwaway scripts, and do not test framework behavior itself.
-- shadcn/ui defaults and this project's conventions take precedence over `emil-design-eng`. Use that skill to decide whether something should animate and to review finishing details, not to add custom styles, easing tokens, or a motion library.
 
 ## Skills
 
@@ -47,6 +46,13 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `ai-sdk` — AI agents, tools, structured output, streaming chat, conversations, embeddings, media generation, classification, and AI fakes.
 - `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `upgrading-laravel-rust` — Upgrading `laravel-rust` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
+
+## Project-Specific Skills
+
+Added by this project on top of the Laravel for Rust skills above, also under `.agents/skills/`:
+
 - `shadcn` — Adding, composing, styling, and updating shadcn/ui components with the official CLI.
 - `emil-design-eng` — Deciding whether UI should animate, and building or polishing motion and interaction details.
-- `upgrading-laravel-rust` — Upgrading `laravel-rust` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
+
+shadcn/ui defaults and this project's conventions take precedence over `emil-design-eng`. Use that skill to decide whether something should animate and to review finishing details, not to add custom styles, easing tokens, or a motion library.
