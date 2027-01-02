@@ -47,5 +47,6 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `ai-sdk` — AI agents, tools, structured output, streaming chat, conversations, embeddings, media generation, classification, and AI fakes.
 - `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `shadcn` — Adding, composing, styling, and updating shadcn/ui components with the official CLI.
 - `emil-design-eng` — Deciding whether UI should animate, and building or polishing motion and interaction details.
 - `upgrading-laravel-rust` — Upgrading `laravel-rust` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
