@@ -5,7 +5,7 @@ use thiserror::Error;
 use time::OffsetDateTime;
 use tokio::fs;
 
-const CONTENT_DIRECOTRY: &str = "content";
+const CONTENT_DIRECTORY: &str = "content";
 const FRONT_MATTER_CLOSING_DELIMITER: &str = "\n---\n";
 
 #[derive(Debug, Serialize)]
@@ -70,7 +70,7 @@ impl TryFrom<(String, &str)> for Post {
 
 /// すべての記事を公開日時の降順で返す
 pub async fn all() -> Result<Vec<Post>, PostError> {
-    let content_dir = laravel::config().app.base_path.join(CONTENT_DIRECOTRY);
+    let content_dir = laravel::config().app.base_path.join(CONTENT_DIRECTORY);
     let mut entries = fs::read_dir(content_dir).await?;
 
     let mut posts = Vec::new();
@@ -113,7 +113,7 @@ pub async fn find(slug: &str) -> Result<Post, PostError> {
     let path = laravel::config()
         .app
         .base_path
-        .join(CONTENT_DIRECOTRY)
+        .join(CONTENT_DIRECTORY)
         .join(format!("{slug}.md"));
 
     let content = fs::read_to_string(&path).await.map_err(|error| match error.kind() {
