@@ -63,7 +63,7 @@ impl TryFrom<(String, &str)> for Post {
             title: front_matter.title,
             description: front_matter.description,
             published_at: front_matter.published_at,
-            body: body.trim().to_string(),
+            body: body.to_owned(),
         })
     }
 }
