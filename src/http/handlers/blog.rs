@@ -13,6 +13,7 @@ use crate::blog::{
 
 /// 記事一覧の表示に必要な情報
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 struct PostListItem {
     slug: String,
     title: String,
@@ -24,6 +25,7 @@ struct PostListItem {
 
 /// 記事詳細の表示に必要な情報
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 struct PostDetail {
     slug: String,
     title: String,
