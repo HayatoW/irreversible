@@ -8,6 +8,24 @@ export default defineConfig(({ isSsrBuild }) => ({
     lint: {
         ignorePatterns: ['.agents/**', 'public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**'],
         options: { denyWarnings: true, typeAware: true, typeCheck: true },
+        jsPlugins: ['@shadcn/lint'],
+        rules: {
+            'shadcn/no-restyle': ['error', { allow: ['layout'] }],
+            'shadcn/no-raw-colors': 'error',
+            'shadcn/no-arbitrary-values': ['error', { allow: ['layout'] }],
+            'shadcn/no-inline-styles': 'error',
+            'shadcn/require-static-classes': 'error',
+        },
+        overrides: [
+            {
+                files: ['resources/js/components/ui/**'],
+                rules: {
+                    'shadcn/no-restyle': 'off',
+                    'shadcn/no-arbitrary-values': 'off',
+                    'shadcn/require-static-classes': 'off',
+                },
+            },
+        ],
     },
     fmt: {
         printWidth: 120,
