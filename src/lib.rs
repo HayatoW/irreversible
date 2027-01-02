@@ -1,4 +1,5 @@
 mod app;
+mod blog;
 pub mod config;
 mod console;
 pub mod events;
