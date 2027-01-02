@@ -1,15 +1,9 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source('..');
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 @import '@fontsource-variable/geist';
 
 @custom-variant dark (&:is(.dark *));
-
-@source '../js';
-
-@source not '../../src';
-@source not '../../storage';
-@source not '../../target';
 
 @theme inline {
     --font-heading: var(--font-sans);
