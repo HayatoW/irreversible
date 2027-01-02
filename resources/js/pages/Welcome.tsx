@@ -9,9 +9,7 @@ export default function Welcome({ laravelVersion }: Props) {
         <>
             <Head title="Laravel" />
 
-            <main>
-                <p>Laravel Rust v{laravelVersion}</p>
-            </main>
+            <p>Laravel Rust v{laravelVersion}</p>
         </>
     );
 }

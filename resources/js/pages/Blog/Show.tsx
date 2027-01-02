@@ -10,7 +10,7 @@ type Post = {
 
 export default function Show({ post }: { post: Post }) {
     return (
-        <main>
+        <>
             <p>{post.publishedAt}</p>
 
             <h1>{post.title}</h1>
@@ -20,6 +20,6 @@ export default function Show({ post }: { post: Post }) {
             <article dangerouslySetInnerHTML={{ __html: post.html }} />
 
             <Link href="/blog">記事一覧に戻る</Link>
-        </main>
+        </>
     );
 }
