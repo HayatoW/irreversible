@@ -50,7 +50,7 @@ pub async fn index() -> Result<Page> {
         })
         .collect();
 
-    Ok(render("Blog/Index", props! {posts}))
+    Ok(render("blog/index", props! {posts}))
 }
 
 pub async fn show(Params(slug): Params<String>) -> Result<Page> {
@@ -72,5 +72,5 @@ pub async fn show(Params(slug): Params<String>) -> Result<Page> {
         html,
     };
 
-    Ok(render("Blog/Show", props! {post}))
+    Ok(render("blog/show", props! {post}))
 }
