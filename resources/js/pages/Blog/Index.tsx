@@ -9,7 +9,7 @@ type Post = {
 
 export default function Index({ posts }: { posts: Post[] }) {
     return (
-        <main>
+        <>
             <h1>Blog</h1>
 
             <ul>
@@ -25,6 +25,6 @@ export default function Index({ posts }: { posts: Post[] }) {
                     </li>
                 ))}
             </ul>
-        </main>
+        </>
     );
 }
