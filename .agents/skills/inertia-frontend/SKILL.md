@@ -10,8 +10,8 @@ Consult `<docs>/inertia.md` (via `node .agents/skills/writing-laravel-rust-apps/
 ## Layout
 
 - `resources/js/app.tsx` — Inertia client entry point.
-- `resources/js/pages/` — Page components matching `inertia::render("Posts/Index", ...)` → `resources/js/pages/Posts/Index.tsx`.
-- `resources/js/pages/Error.tsx` — Custom Inertia error page.
+- `resources/js/pages/` — Page components matching `inertia::render("posts/index", ...)` → `resources/js/pages/posts/index.tsx`.
+- `resources/js/pages/error.tsx` — Custom Inertia error page.
 - `resources/views/app.html` — Root HTML template.
 - `resources/css/app.css` — Tailwind CSS v4 entry point.
 - `src/http/middleware/handle_inertia_requests.rs` — Shared props and the error page; override the root view or asset version here.
